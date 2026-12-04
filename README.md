@@ -71,6 +71,10 @@ und `http://localhost:8000/` in Chrome öffnen.
 
 ## Veröffentlichen auf GitHub Pages
 
+Online: <https://minimal3734.github.io/wtb-03-packer/> (Repository
+[minimal3734/wtb-03-packer](https://github.com/minimal3734/wtb-03-packer)).
+Änderungen in diesem Ordner committen und `git push`; Pages baut automatisch neu.
+
 Ordnerinhalt in ein Repository legen, *Settings → Pages → Deploy from a branch*,
 Branch `main`, Ordner `/ (root)`. Die Seite enthält keine Wavetables,
 Firmware oder ROM-Daten.
