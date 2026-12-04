@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WTB-03 Packer</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="unsupported" hidden>
+  Dieser Browser unterstützt keinen Ordnerzugriff (File System Access API). Bitte Chrome oder Edge verwenden.
+</div>
+<main id="app">
+  <section id="sources" class="panel">
+    <header>
+      <h2>Serum-Wavetables</h2>
+      <button id="pick-sources">Ordner wählen…</button>
+    </header>
+    <input id="filter" type="search" placeholder="Suchen…" autocomplete="off">
+    <div id="source-list" class="list"><p class="hint">Ordner mit Serum-Wavetables wählen, z. B. „Serum Stuff/Tables“.</p></div>
+  </section>
+
+  <section id="viewer" class="panel">
+    <header>
+      <h2 id="view-title">Kein Table gewählt</h2>
+      <div class="controls">
+        <button id="play" disabled>▶ Anhören</button>
+        <label>PTC1 <input id="ptc" type="range" min="0" max="127" value="32"> <output id="ptc-out"></output></label>
+        <label>Sweep <input id="dur" type="range" min="2" max="100" value="40"> <output id="dur-out"></output></label>
+        <label>Pegel <input id="vol" type="range" min="0" max="100" value="50"></label>
+      </div>
+    </header>
+    <div id="meta" class="meta"></div>
+    <div class="scope-row">
+      <canvas id="scope" width="640" height="200"></canvas>
+      <div id="pos-out" class="posbox"></div>
+    </div>
+    <div id="strip" class="strip"></div>
+  </section>
+
+  <section id="packs" class="panel">
+    <header>
+      <h2>WTB-03-Pakete</h2>
+      <button id="pick-packs">Ordner wählen…</button>
+    </header>
+    <div id="pack-list" class="list"><p class="hint">Ordner für WTB-03-Pakete wählen (Lesen und Schreiben).</p></div>
+  </section>
+
+  <section id="editor" class="panel">
+    <header>
+      <h2 id="pack-title">Kein Paket geöffnet</h2>
+      <div class="controls">
+        <button id="new-pack">Neu</button>
+        <button id="add" disabled>Hinzufügen</button>
+        <button id="remove" disabled>Löschen</button>
+        <button id="up" disabled>▲ nach oben</button>
+        <button id="down" disabled>▼ nach unten</button>
+        <label>max. Frames
+          <select id="max-frames">
+            <option>128</option><option>96</option><option selected>64</option><option>48</option>
+            <option>32</option><option>16</option><option>8</option><option>4</option><option>1</option>
+          </select></label>
+        <label>ROM <select id="rom"></select></label>
+      </div>
+    </header>
+    <div id="pack-info" class="meta"></div>
+    <div id="stack" class="stack"></div>
+    <footer class="send">
+      <label>MIDI-Ausgang <select id="midi-out"><option value="">–</option></select></label>
+      <label>MIDI-Eingang <select id="midi-in"><option value="">–</option></select></label>
+      <button id="send" disabled>SysEx senden</button>
+      <button id="cancel-send" hidden>Abbrechen</button>
+      <progress id="send-progress" value="0" max="1" hidden></progress>
+      <span id="send-status"></span>
+    </footer>
+  </section>
+</main>
+<div id="status"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
